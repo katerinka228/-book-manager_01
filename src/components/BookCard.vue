@@ -15,6 +15,13 @@
         >
           {{ star <= book.rating ? '★' : '☆' }}
         </span>
+        <button
+            @click="$emit('toggle-favorite')"
+            class="btn-favorite"
+            :title="book.favorite ? 'Убрать из избранного' : 'В избранное'"
+        >
+          {{ book.favorite ? '❤️' : '♡' }}
+        </button>
       </div>
 
       <button
@@ -33,7 +40,7 @@
 
 <script setup>
 defineProps(['book'])
-defineEmits(['toggle', 'delete', 'rate'])
+defineEmits(['toggle', 'delete', 'rate', 'toggle-favorite'])
 </script>
 
 <style scoped>
@@ -132,5 +139,16 @@ defineEmits(['toggle', 'delete', 'rate'])
 
 .btn-danger:hover {
   background: #da190b;
+}
+.btn-favorite {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0 8px;
+  transition: transform 0.2s;
+}
+.btn-favorite:hover {
+  transform: scale(1.2);
 }
 </style>
